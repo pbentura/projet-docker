@@ -1,0 +1,22 @@
+http:
+  routers:
+    frontend:
+      rule: "Host(`app.localhost`)"
+      service: frontend
+      entryPoints:
+        - web
+    backend:
+      rule: "Host(`api.localhost`)"
+      service: backend
+      entryPoints:
+        - web
+
+  services:
+    frontend:
+      loadBalancer:
+        servers:
+          - url: "http://frontend:5173"
+    backend:
+      loadBalancer:
+        servers:
+          - url: "http://backend:8000"
